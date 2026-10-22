@@ -19,7 +19,7 @@ jobs:
       - name: Prepare extensions (Chrome -> Firefox format)
         run: python3 tools/prepare_extensions.py
       - name: Build APKs
-        run: gradle --no-daemon :app:assembleArm64Debug :app:assembleArmDebug
+        run: gradle --no-daemon :app:assembleArm64ModernDebug :app:assembleArmModernDebug :app:assembleArm64LegacyDebug :app:assembleArmLegacyDebug
       - uses: actions/upload-artifact@v4
         with:
           name: GPSA-Browser-APK
