@@ -15,7 +15,7 @@ jobs:
           mkdir -p "$ANDROID_HOME/licenses"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.9' }
+        with: { gradle-version: current }
       - name: Prepare extensions (Chrome -> Firefox format)
         run: python3 tools/prepare_extensions.py
       - name: Build APKs
