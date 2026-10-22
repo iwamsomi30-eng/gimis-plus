@@ -18,9 +18,20 @@ jobs:
         with: { gradle-version: current }
       - name: Prepare extensions (Chrome -> Firefox format)
         run: python3 tools/prepare_extensions.py
-      - name: Build APK
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Build universal APK (64-bit + 32-bit, simu na tablet zote)
+        run: |
+          mkdir -p out
+          gradle --no-daemon :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk out/GPSA-Browser-universal.apk
+      - name: Build smaller 64-bit APK (kama tablet inashindwa kuinstall universal)
+        run: |
+          gradle --no-daemon :app:assembleRelease -Pabis=arm64-v8a
+          cp app/build/outputs/apk/release/app-release.apk out/GPSA-Browser-arm64-only.apk
+      - name: Build smaller 32-bit APK (tablet/simu za zamani za 32-bit)
+        run: |
+          gradle --no-daemon :app:assembleRelease -Pabis=armeabi-v7a
+          cp app/build/outputs/apk/release/app-release.apk out/GPSA-Browser-arm32-only.apk
       - uses: actions/upload-artifact@v4
         with:
           name: GPSA-Browser-APK
-          path: app/build/outputs/apk/**/*.apk
+          path: out/*.apk
