@@ -30,6 +30,12 @@ android {
     packaging { jniLibs { useLegacyPackaging = true } }
 }
 
+// AGP mpya hutengeneza configurations za mchanganyiko wa flavors kwa kuchelewa,
+// kwa hiyo tunazitengeneza mapema ili add(...) hapa chini zisikose.
+listOf("arm64Modern", "armModern", "arm64Legacy", "armLegacy").forEach {
+    configurations.maybeCreate("${it}Implementation")
+}
+
 dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     add("arm64ModernImplementation", "org.mozilla.geckoview:geckoview-arm64-v8a:$gv")
