@@ -1,0 +1,38 @@
+{
+  "name": "gpsa-browser",
+  "productName": "GPSA Browser",
+  "version": "1.1.0",
+  "description": "GPSA Browser - GIMIS pamoja na extension ya GPSA (Windows)",
+  "author": "GPSA",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --ia32 --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "tz.gpsa.browser.windows",
+    "productName": "GPSA Browser",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "ui/**/*"],
+    "extraResources": [
+      { "from": "../extensions/gpsa-extension", "to": "extension" }
+    ],
+    "artifactName": "GPSA-Browser-Setup-${version}-${arch}.${ext}",
+    "win": {
+      "target": [ { "target": "nsis", "arch": ["x64", "ia32", "arm64"] } ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "buildUniversalInstaller": false
+    }
+  }
+}
