@@ -6,7 +6,7 @@ val gv = (project.findProperty("geckoviewVersion") as String?) ?: "+"
 
 android {
     namespace = "tz.gpsa.browser"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "tz.gpsa.browser"
         minSdk = 26
