@@ -1,13 +1,12 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 val gv = (project.findProperty("geckoviewVersion") as String?) ?: "+"
 
 android {
     namespace = "tz.gpsa.browser"
-    compileSdk = 34
+    compileSdk = 36
     defaultConfig {
         applicationId = "tz.gpsa.browser"
         minSdk = 26
@@ -24,7 +23,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     packaging { jniLibs { useLegacyPackaging = true } }
 }
 
