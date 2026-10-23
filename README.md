@@ -1,4 +1,4 @@
-# GPSA Browser (Android) - app yako ya kuendesha extensions kwenye simu
+# Gimis Charms (Android + Windows) - app yako ya kuendesha extensions kwenye simu
 
 Ni browser ndogo (injini ya Firefox/GeckoView) inayopakia extensions ulizoziweka kwenye folda `extensions/`.
 Extension inafanya kazi ndani ya app kama kwenye PC: content scripts ndani ya ukurasa wa GIMIS, background, storage, n.k.
@@ -6,24 +6,27 @@ App inafunguka moja kwa moja kwenye https://gimis.gpsa.go.tz/login . Haibadilish
 
 ## Jinsi ya kupata APK (huhitaji Android Studio)
 1. Tengeneza repo **PRIVATE** kwenye GitHub (muhimu: extension ina API keys ndani ya config.js) na upload folda hii yote.
-2. Ingia **Actions > Build GPSA Browser APK > Run workflow** (au itaanza yenyewe kila ukisukuma mabadiliko).
-3. Ikimaliza (~10-15 dakika), fungua run hiyo > **Artifacts > GPSA-Browser-APK** > download.
+2. Ingia **Actions > Build Gimis Charms > Run workflow** (au itaanza yenyewe kila ukisukuma mabadiliko).
+3. Ikimaliza (~10-15 dakika), fungua run hiyo > **Artifacts > Gimis-Charms-APK** > download.
    - `arm64` = simu nyingi za sasa.  `arm` = simu za zamani (32-bit).  Kama hujui, jaribu arm64 kwanza.
-4. Tuma APK kwenye simu, ifungue, ruhusu "Install unknown apps", kisha install. Fungua **GPSA Browser**.
+4. Tuma APK kwenye simu, ifungue, ruhusu "Install unknown apps", kisha install. Fungua **Gimis Charms**.
 
 ## Nini unapata baada ya build (Actions > run > Artifacts)
-Workflow moja, **Build GPSA Browser (Android simu, Android tablet, Windows)**, inatoa zip TATU tofauti:
+Workflow moja, **Build Gimis Charms (Android simu, Android tablet, Windows)**, inatoa zip TATU tofauti:
 
 | Artifact (zip) | Kwa nani | Ndani yake |
 |---|---|---|
-| `GPSA-Browser-Android-SIMU` | simu za Android | `...Simu-universal.apk` (kila simu), `...arm64-only.apk` (64-bit, ndogo), `...arm32-only.apk` (32-bit, ndogo) |
-| `GPSA-Browser-Android-TABLET` | tablet za Android | `...Tablet-universal.apk`, `...arm64-only.apk`, `...arm32-only.apk` (vitufe na maandishi makubwa zaidi) |
-| `GPSA-Browser-Windows` | kompyuta za Windows 10/11 | `GPSA-Browser-Setup-<toleo>-x64.exe`, `-ia32.exe` (32-bit), `-arm64.exe` |
+| `Gimis-Charms-Android-SIMU` | simu za Android | `...Simu-universal.apk` (kila simu), `...arm64-only.apk` (64-bit, ndogo), `...arm32-only.apk` (32-bit, ndogo) |
+| `Gimis-Charms-Android-TABLET` | tablet za Android | `...Tablet-universal.apk`, `...arm64-only.apk`, `...arm32-only.apk` (vitufe na maandishi makubwa zaidi) |
+| `Gimis-Charms-Windows` | kompyuta za Windows 10/11 | `Gimis-Charms-Setup-<toleo>-x64.exe`, `-ia32.exe` (32-bit), `-arm64.exe` |
 
 Kila zip ina `SOMA-HAPA.txt` yenye maelekezo mafupi. Anza na faili ya `universal` (Android) au `x64` (Windows).
 APK za simu na tablet zinatofautiana kwa ukubwa wa upau wa juu tu; zote zinaweza kuwekwa kwenye kifaa chochote.
 Android: zimetiwa saini kwa ufunguo ule ule (`app/gpsa-release.jks`), kwa hiyo mabadiliko yanawekwa juu ya app iliyopo.
-**Mara ya kwanza tu:** uninstall GPSA Browser ya zamani kabla ya kuinstall hii. **Usipoteze `app/gpsa-release.jks`.**
+**Mara ya kwanza tu:** uninstall Gimis Charms ya zamani kabla ya kuinstall hii. **Usipoteze `app/gpsa-release.jks`.**
+Windows: installer ni FILE MOJA lililo kamili (Electron + extension viko ndani). Bonyeza mara mbili: inajiweka bila maswali, haihitaji admin wala intaneti ya kupakua chochote, inatengeneza **shortcut ya Gimis Charms kwenye Desktop** na Start Menu na kuifungua. Kama ulikuwa na "GPSA Browser" ya zamani, data yake (login, usajili) inaendelea kutumika.
+Android: app inajiwekea icon kwenye home screen mara ya kwanza ikifunguliwa (Android 8+ inauliza "Add to home screen" - bonyeza Add).
+Icon: logo ya GPSA (iliyosafishwa, background ya uwazi) - chanzo kwenye `windows/build/icon.ico` na `app/src/main/res/mipmap-*`.
 Windows: installer haijatiwa saini ya kampuni, kwa hiyo SmartScreen inaweza kuonya (More info > Run anyway). Windows 7/8 hazishikwi.
 Source ya Windows ipo kwenye `windows/` (Electron).
 
