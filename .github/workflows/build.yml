@@ -1,4 +1,4 @@
-name: Build GPSA Browser (Android simu, Android tablet, Windows)
+name: Build Gimis Charms (Android simu, Android tablet, Windows)
 on:
   push:
     branches: [main, master]
@@ -25,47 +25,48 @@ jobs:
         run: |
           mkdir -p out/phones out/tablets
           gradle --no-daemon :app:assemblePhoneRelease :app:assembleTabletRelease
-          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/GPSA-Browser-Simu-universal.apk
-          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/GPSA-Browser-Tablet-universal.apk
+          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Charms-Simu-universal.apk
+          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Charms-Tablet-universal.apk
 
       - name: APK ndogo za 64-bit (arm64)
         run: |
           gradle --no-daemon :app:assemblePhoneRelease :app:assembleTabletRelease -Pabis=arm64-v8a
-          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/GPSA-Browser-Simu-arm64-only.apk
-          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/GPSA-Browser-Tablet-arm64-only.apk
+          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Charms-Simu-arm64-only.apk
+          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Charms-Tablet-arm64-only.apk
 
       - name: APK ndogo za 32-bit (arm)
         run: |
           gradle --no-daemon :app:assemblePhoneRelease :app:assembleTabletRelease -Pabis=armeabi-v7a
-          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/GPSA-Browser-Simu-arm32-only.apk
-          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/GPSA-Browser-Tablet-arm32-only.apk
+          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Charms-Simu-arm32-only.apk
+          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Charms-Tablet-arm32-only.apk
 
       - name: Maelekezo ya kuinstall (yanaingia kwenye kila zip)
         run: |
           for kind in phones tablets; do
             if [ "$kind" = "phones" ]; then who="SIMU (Android phones)"; pre="Simu"; else who="TABLET (Android tablets)"; pre="Tablet"; fi
             {
-              echo "GPSA Browser - $who"
+              echo "Gimis Charms - $who"
               echo
               echo "Jaribu faili kwa mpangilio huu:"
-              echo "1. GPSA-Browser-$pre-universal.apk   -> inafaa kila kifaa (64-bit na 32-bit). Anza na hii."
-              echo "2. GPSA-Browser-$pre-arm64-only.apk  -> ndogo zaidi, kwa vifaa vya 64-bit (vingi vya kuanzia 2017)."
-              echo "3. GPSA-Browser-$pre-arm32-only.apk  -> ndogo zaidi, kwa vifaa vya zamani vya 32-bit."
+              echo "1. Gimis-Charms-$pre-universal.apk   -> inafaa kila kifaa (64-bit na 32-bit). Anza na hii."
+              echo "2. Gimis-Charms-$pre-arm64-only.apk  -> ndogo zaidi, kwa vifaa vya 64-bit (vingi vya kuanzia 2017)."
+              echo "3. Gimis-Charms-$pre-arm32-only.apk  -> ndogo zaidi, kwa vifaa vya zamani vya 32-bit."
               echo
-              echo "Hatua: tuma APK kwenye kifaa > ifungue > ruhusu 'Install unknown apps' > Install."
-              echo "Mara ya kwanza tu: futa (uninstall) GPSA Browser ya zamani kabla ya kuinstall hii (saini ni tofauti)."
+              echo "Hatua: tuma APK kwenye kifaa > ifungue > ruhusu 'Install unknown apps' > Install > Open."
+              echo "Gimis Charms inajiwekea icon kwenye home screen yenyewe (ikiuliza 'Add to home screen' bonyeza Add)."
+              echo "Mara ya kwanza tu: futa (uninstall) Gimis Charms ya zamani kabla ya kuinstall hii (saini ni tofauti)."
               echo "Baada ya hapo, matoleo yajayo yanawekwa juu ya app iliyopo moja kwa moja."
             } > "out/$kind/SOMA-HAPA.txt"
           done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: GPSA-Browser-Android-SIMU
+          name: Gimis-Charms-Android-SIMU
           path: out/phones/*
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: GPSA-Browser-Android-TABLET
+          name: Gimis-Charms-Android-TABLET
           path: out/tablets/*
           if-no-files-found: error
 
@@ -98,13 +99,15 @@ jobs:
         run: |
           ls -la dist || true
           cat > dist/SOMA-HAPA.txt <<'TXT'
-          GPSA Browser - Windows (Windows 10 na 11)
+          Gimis Charms - Windows (Windows 10 na 11)
 
-          GPSA-Browser-Setup-<toleo>-x64.exe    -> kompyuta nyingi (64-bit). Anza na hii.
-          GPSA-Browser-Setup-<toleo>-ia32.exe   -> kompyuta za 32-bit.
-          GPSA-Browser-Setup-<toleo>-arm64.exe  -> Windows on ARM.
+          Gimis-Charms-Setup-<toleo>-x64.exe    -> kompyuta nyingi (64-bit). Anza na hii.
+          Gimis-Charms-Setup-<toleo>-ia32.exe   -> kompyuta za 32-bit.
+          Gimis-Charms-Setup-<toleo>-arm64.exe  -> Windows on ARM.
 
-          Hatua: fungua .exe > Next > Install. Windows ikionya (SmartScreen): More info > Run anyway.
+          Hatua: bonyeza .exe mara mbili. Inajiweka yenyewe (hakuna cha kuchagua, hakuna cha kupakua, huhitaji admin),
+          inatengeneza icon ya Gimis Charms kwenye Desktop na Start Menu, kisha inafungua app.
+          Windows ikionya (SmartScreen): More info > Run anyway.
           Installer haijatiwa saini ya kampuni, ndiyo sababu ya onyo hilo.
           TXT
           count=$(ls dist/*.exe 2>/dev/null | wc -l)
@@ -112,7 +115,7 @@ jobs:
           [ "$count" -ge 1 ]
       - uses: actions/upload-artifact@v4
         with:
-          name: GPSA-Browser-Windows
+          name: Gimis-Charms-Windows
           path: |
             windows/dist/*.exe
             windows/dist/SOMA-HAPA.txt
