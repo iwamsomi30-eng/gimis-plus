@@ -1,7 +1,7 @@
 name: Build Gimis Charms (Android simu, Android tablet, Windows)
+# Inajengwa kwa mkono tu (Actions > Run workflow). Zamani kila "Add files via upload" ilianzisha build mpya
+# na kujaza hifadhi ya artifacts ya GitHub (quota), na ndipo upload ilipoanza kushindwa.
 on:
-  push:
-    branches: [main, master]
   workflow_dispatch: {}
 
 jobs:
@@ -61,11 +61,13 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 2
           name: Gimis-Charms-Android-SIMU
           path: out/phones/*
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 2
           name: Gimis-Charms-Android-TABLET
           path: out/tablets/*
           if-no-files-found: error
@@ -115,6 +117,7 @@ jobs:
           [ "$count" -ge 1 ]
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 2
           name: Gimis-Charms-Windows
           path: |
             windows/dist/*.exe
