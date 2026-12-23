@@ -8,6 +8,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
 import android.view.KeyEvent
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
@@ -35,7 +36,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Gimis Charms: a small browser (Firefox engine) that loads the extensions placed in /extensions at build time.
+ * Gimis Chams: a small browser (Firefox engine) that loads the extensions placed in /extensions at build time.
  * The extensions run exactly like in a desktop browser: content scripts inside the GIMIS page, background, storage, etc.
  */
 class MainActivity : AppCompatActivity() {
@@ -47,7 +48,7 @@ class MainActivity : AppCompatActivity() {
     private val updater by lazy { Updater(this) }
 
     companion object {
-        private const val TAG = "GimisCharms"
+        private const val TAG = "GimisChams"
         private const val HOME = "https://gimis.gpsa.go.tz/login"
         private var runtime: GeckoRuntime? = null
     }
@@ -69,6 +70,13 @@ class MainActivity : AppCompatActivity() {
         val first = newSession(rt)
         tabs.add(first)
         geckoView.setSession(first)
+        // Loading animation until the first page is ready (at most 20 s)
+        val splash = findViewById<View>(R.id.splash)
+        val hideSplash = Runnable { splash.visibility = View.GONE }
+        first.progressDelegate = object : GeckoSession.ProgressDelegate {
+            override fun onPageStop(session: GeckoSession, success: Boolean) { splash.postDelayed(hideSplash, 600) }
+        }
+        splash.postDelayed(hideSplash, 20000)
         first.loadUri(HOME)
         urlBar.setText(HOME)
 
