@@ -1,0 +1,20 @@
+name: Keep Supabase alive
+# Supabase (Free) huipause project isiyotumika kwa wiki moja. Hii inaiuliza database kila baada ya saa 6.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Uliza database
+        env:
+          URL: https://kfbpslvklwimaxhzqarh.supabase.co
+          KEY: sb_publishable_S2x7VAnbRhaqnq6lN-ffSA_zWUnPxRL   # publishable key (ile ile ya config.js) - si siri
+        run: |
+          curl --fail-with-body --retry 3 --retry-delay 30 -sS -X POST "$URL/rest/v1/rpc/keep_alive" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
