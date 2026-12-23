@@ -1,4 +1,4 @@
-name: Build Gimis Charms (Android simu, Android tablet, Windows)
+name: Build Gimis Chams (Android simu, Android tablet, Windows)
 # Inajengwa kwa mkono tu (Actions > Run workflow). Zamani kila "Add files via upload" ilianzisha build mpya
 # na kujaza hifadhi ya artifacts ya GitHub (quota), na ndipo upload ilipoanza kushindwa.
 on:
@@ -20,7 +20,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "v$APP_VERSION" -R "$RELEASES_REPO" >/dev/null 2>&1 || gh release create "v$APP_VERSION" -R "$RELEASES_REPO" --draft --title "v$APP_VERSION" --notes "Gimis Charms $APP_VERSION"
+          gh release view "v$APP_VERSION" -R "$RELEASES_REPO" >/dev/null 2>&1 || gh release create "v$APP_VERSION" -R "$RELEASES_REPO" --draft --title "v$APP_VERSION" --notes "Gimis Chams $APP_VERSION"
   # ------------------------------------------------------------------ ANDROID (simu + tablet)
   android:
     needs: prepare
@@ -42,36 +42,36 @@ jobs:
         run: |
           mkdir -p out/phones out/tablets
           gradle --no-daemon -PappVersionCode=${{ github.run_number }} -PappVersionName=${{ env.APP_VERSION }} :app:assemblePhoneRelease :app:assembleTabletRelease
-          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Charms-Simu-universal.apk
-          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Charms-Tablet-universal.apk
+          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Chams-Simu-universal.apk
+          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Chams-Tablet-universal.apk
 
       - name: APK ndogo za 64-bit (arm64)
         run: |
           gradle --no-daemon -PappVersionCode=${{ github.run_number }} -PappVersionName=${{ env.APP_VERSION }} :app:assemblePhoneRelease :app:assembleTabletRelease -Pabis=arm64-v8a
-          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Charms-Simu-arm64-only.apk
-          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Charms-Tablet-arm64-only.apk
+          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Chams-Simu-arm64-only.apk
+          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Chams-Tablet-arm64-only.apk
 
       - name: APK ndogo za 32-bit (arm)
         run: |
           gradle --no-daemon -PappVersionCode=${{ github.run_number }} -PappVersionName=${{ env.APP_VERSION }} :app:assemblePhoneRelease :app:assembleTabletRelease -Pabis=armeabi-v7a
-          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Charms-Simu-arm32-only.apk
-          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Charms-Tablet-arm32-only.apk
+          cp app/build/outputs/apk/phone/release/app-phone-release.apk   out/phones/Gimis-Chams-Simu-arm32-only.apk
+          cp app/build/outputs/apk/tablet/release/app-tablet-release.apk out/tablets/Gimis-Chams-Tablet-arm32-only.apk
 
       - name: Maelekezo ya kuinstall (yanaingia kwenye kila zip)
         run: |
           for kind in phones tablets; do
             if [ "$kind" = "phones" ]; then who="SIMU (Android phones)"; pre="Simu"; else who="TABLET (Android tablets)"; pre="Tablet"; fi
             {
-              echo "Gimis Charms - $who"
+              echo "Gimis Chams - $who"
               echo
               echo "Jaribu faili kwa mpangilio huu:"
-              echo "1. Gimis-Charms-$pre-universal.apk   -> inafaa kila kifaa (64-bit na 32-bit). Anza na hii."
-              echo "2. Gimis-Charms-$pre-arm64-only.apk  -> ndogo zaidi, kwa vifaa vya 64-bit (vingi vya kuanzia 2017)."
-              echo "3. Gimis-Charms-$pre-arm32-only.apk  -> ndogo zaidi, kwa vifaa vya zamani vya 32-bit."
+              echo "1. Gimis-Chams-$pre-universal.apk   -> inafaa kila kifaa (64-bit na 32-bit). Anza na hii."
+              echo "2. Gimis-Chams-$pre-arm64-only.apk  -> ndogo zaidi, kwa vifaa vya 64-bit (vingi vya kuanzia 2017)."
+              echo "3. Gimis-Chams-$pre-arm32-only.apk  -> ndogo zaidi, kwa vifaa vya zamani vya 32-bit."
               echo
               echo "Hatua: tuma APK kwenye kifaa > ifungue > ruhusu 'Install unknown apps' > Install > Open."
-              echo "Gimis Charms inajiwekea icon kwenye home screen yenyewe (ikiuliza 'Add to home screen' bonyeza Add)."
-              echo "Mara ya kwanza tu: futa (uninstall) Gimis Charms ya zamani kabla ya kuinstall hii (saini ni tofauti)."
+              echo "Gimis Chams inajiwekea icon kwenye home screen yenyewe (ikiuliza 'Add to home screen' bonyeza Add)."
+              echo "Mara ya kwanza tu: futa (uninstall) Gimis Chams ya zamani kabla ya kuinstall hii (saini ni tofauti)."
               echo "Baada ya hapo, matoleo yajayo yanawekwa juu ya app iliyopo moja kwa moja."
             } > "out/$kind/SOMA-HAPA.txt"
           done
@@ -113,14 +113,14 @@ jobs:
         run: |
           ls -la dist || true
           cat > dist/SOMA-HAPA.txt <<'TXT'
-          Gimis Charms - Windows (Windows 10 na 11)
+          Gimis Chams - Windows (Windows 10 na 11)
 
-          Gimis-Charms-Setup-<toleo>-x64.exe    -> kompyuta nyingi (64-bit). Anza na hii.
-          Gimis-Charms-Setup-<toleo>-ia32.exe   -> kompyuta za 32-bit.
-          Gimis-Charms-Setup-<toleo>-arm64.exe  -> Windows on ARM.
+          Gimis-Chams-Setup-<toleo>-x64.exe    -> kompyuta nyingi (64-bit). Anza na hii.
+          Gimis-Chams-Setup-<toleo>-ia32.exe   -> kompyuta za 32-bit.
+          Gimis-Chams-Setup-<toleo>-arm64.exe  -> Windows on ARM.
 
           Hatua: bonyeza .exe mara mbili. Inajiweka yenyewe (hakuna cha kuchagua, hakuna cha kupakua, huhitaji admin),
-          inatengeneza icon ya Gimis Charms kwenye Desktop na Start Menu, kisha inafungua app.
+          inatengeneza icon ya Gimis Chams kwenye Desktop na Start Menu, kisha inafungua app.
           Windows ikionya (SmartScreen): More info > Run anyway.
           Installer haijatiwa saini ya kampuni, ndiyo sababu ya onyo hilo.
           TXT
@@ -146,7 +146,7 @@ jobs:
         run: |
           base="https://github.com/$RELEASES_REPO/releases/download/v$APP_VERSION"
           cat > version.json <<JSON
-          {"code": ${{ github.run_number }}, "name": "$APP_VERSION", "phone": "$base/Gimis-Charms-Simu-universal.apk", "tablet": "$base/Gimis-Charms-Tablet-universal.apk"}
+          {"code": ${{ github.run_number }}, "name": "$APP_VERSION", "phone": "$base/Gimis-Chams-Simu-universal.apk", "tablet": "$base/Gimis-Chams-Tablet-universal.apk"}
           JSON
           gh release upload "v$APP_VERSION" version.json -R "$RELEASES_REPO" --clobber
           gh release edit "v$APP_VERSION" -R "$RELEASES_REPO" --draft=false --latest
