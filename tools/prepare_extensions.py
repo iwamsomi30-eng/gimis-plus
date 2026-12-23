@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepares every extension in /extensions for Gimis Charms (Firefox engine, Android).
+"""Prepares every extension in /extensions for Gimis Chams (Firefox engine, Android).
 
 Put an extension in /extensions as a folder (with manifest.json) or as a .zip.  For each one this script:
   * converts the Chrome manifest to the Firefox flavour (background service_worker -> background scripts,
