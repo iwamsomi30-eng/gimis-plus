@@ -16,7 +16,7 @@ import kotlin.concurrent.thread
 
 /** Checks the public releases repo for a newer APK, downloads it and opens the Android installer. */
 class Updater(private val activity: AppCompatActivity) {
-    private val feed = "https://github.com/iwamsomi30-eng/gimis-plus-releases/releases/latest/download/version.json"
+    private val feed = "https://github.com/iwamsomi30-eng/gimis-plus/releases/latest/download/version.json"
     private var waiting: File? = null
 
     private fun open(url: String) = (URL(url).openConnection() as HttpURLConnection).apply {
