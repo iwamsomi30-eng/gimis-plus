@@ -1,4 +1,4 @@
-// Gimis Charms (Windows): dirisha lenye upau wa juu + ukurasa wa GIMIS, na extension ya GPSA imepakiwa ndani yake.
+// Gimis Chams (Windows): dirisha lenye upau wa juu + ukurasa wa GIMIS, na extension ya GPSA imepakiwa ndani yake.
 const { app, BrowserWindow, WebContentsView, session, shell, Menu, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -28,12 +28,12 @@ let view = null;
 let extId = null;
 let status = 'Inapakia extension...';
 
-// Jina la app lilibadilika kuwa "Gimis Charms": kama mtumiaji alikuwa na "GPSA Browser", endelea kutumia data yake ile ile
-// (login, usajili wa device) ili asilazimike kuanza upya.
+// Jina la app limebadilika mara mbili (GPSA Browser -> Gimis Charms -> Gimis Chams): tumia folda yenye data ya extension
+// (tokens, akaunti) ili mtumiaji asipoteze chochote.
 try {
-  const oldData = path.join(app.getPath('appData'), 'GPSA Browser');
-  const newData = path.join(app.getPath('appData'), 'Gimis Charms');
-  if (fs.existsSync(oldData) && !fs.existsSync(newData)) app.setPath('userData', oldData);
+  const dirs = ['Gimis Chams', 'Gimis Charms', 'GPSA Browser'].map((n) => path.join(app.getPath('appData'), n));
+  const withData = dirs.find((d) => fs.existsSync(path.join(d, 'Local Extension Settings')));
+  if (withData) app.setPath('userData', withData);
 } catch (e) {}
 app.setAppUserModelId('tz.gpsa.browser.windows');
 
@@ -79,7 +79,7 @@ function createWindow() {
   win = new BrowserWindow({
     fullscreen: true,   // F11 or the toolbar button leaves full screen
     width: 1280, height: 820, minWidth: 700, minHeight: 500,
-    title: 'Gimis Charms',
+    title: 'Gimis Chams',
     icon: path.join(__dirname, 'ui', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'ui', 'preload.js'), contextIsolation: true }
   });
@@ -97,6 +97,11 @@ function createWindow() {
   win.on('closed', () => { win = null; view = null; });
 
   const wc = view.webContents;
+  // Loading animation (toolbar.html) is seen until the first page is ready
+  view.setVisible(false);
+  const reveal = () => { if (view) view.setVisible(true); sendToolbar('ready', true); };
+  wc.once('did-stop-loading', () => setTimeout(reveal, 600));
+  setTimeout(reveal, 20000);
   const pushUrl = (_e, url) => sendToolbar('url', url);
   wc.on('did-navigate', pushUrl);
   wc.on('did-navigate-in-page', pushUrl);
