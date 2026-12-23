@@ -72,7 +72,7 @@
     @keyframes dpulse{from{transform:scale(1)}to{transform:scale(1.08)}}
   </style>
   <div id="p" hidden>
-    <div id="hd"><button class="g nv" id="nbk" title="Back" disabled>&#8592; Back</button><button class="g nv" id="nfw" title="Forward" disabled>Forward &#8594;</button><b>Gimis Charms</b><small id="ver" style="color:#6b7280"></small><span id="sum"></span><button id="door" title="Open GIMIS to log in">&#128682; GIMIS LOGIN</button><button class="g" id="ctlBtn" title="Sign out">Sign out</button></div>
+    <div id="hd"><button class="g nv" id="nbk" title="Back" disabled>&#8592; Back</button><button class="g nv" id="nfw" title="Forward" disabled>Forward &#8594;</button><b>Gimis Chams</b><small id="ver" style="color:#6b7280"></small><span id="sum"></span><button id="door" title="Open GIMIS to log in">&#128682; GIMIS LOGIN</button><button class="g" id="ctlBtn" title="Sign out">Sign out</button></div>
     <div id="mn">
       <div id="sd"><div id="ctl">
         <label class="lb" for="who" style="margin-top:0">Name of person who permitted <span class="rq">*</span></label>
@@ -111,7 +111,7 @@
     </div>
   </div>
   <div id="arw" hidden><i>&#11014;</i><span>You are not logged in to GIMIS. Press this button, log in, then come back and issue.</span></div>
-  <button id="b"><img src="${LOGO}" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px">Gimis Charms</button>`;
+  <button id="b"><img src="${LOGO}" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px">Gimis Chams</button>`;
   const $ = (id) => root.getElementById(id);
   // Activity log: coloured lines, identical consecutive lines are merged (x2, x3...), and logNew() wipes the old result when the user starts something else.
   const kindOf = (s) => /^(✓)/.test(s) ? 'ok' : /^(✗|Not saved|.*failed)/i.test(s) ? 'bad' : /^(⚠|Another task|The GIMIS session|GIMIS session)/.test(s) ? 'warn' : 'info';
