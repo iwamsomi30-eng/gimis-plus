@@ -1,5 +1,5 @@
-/* Gimis Charms - workspaces (Fuel LPO, Vehicle / Token, Depot Bin Card).
-   The three old floating launchers are hidden: the workspaces are opened from the Gimis Charms dashboard. */
+/* Gimis Chams - workspaces (Fuel LPO, Vehicle / Token, Depot Bin Card).
+   The three old floating launchers are hidden: the workspaces are opened from the Gimis Chams dashboard. */
 #gfs-toggle, #gimis-plus-toggle, #gbe-launcher { display: none !important; }
 
 /* The workspace window sits in its own layer above the dashboard. */
