@@ -1,7 +1,7 @@
 // workspaces.js - v2.23.0
-// Puts the three GIMIS PLUS workspaces (Fuel LPO Search, Vehicle / Token Search, Depot Bin Card) inside Gimis Charms.
+// Puts the three GIMIS PLUS workspaces (Fuel LPO Search, Vehicle / Token Search, Depot Bin Card) inside Gimis Chams.
 // The workspaces themselves (ws-fuel.js, ws-vehicle.js, ws-bincard.js) are unchanged. This file only:
-//  - moves their panels into one layer that sits above the Gimis Charms dashboard (opened from the dashboard buttons),
+//  - moves their panels into one layer that sits above the Gimis Chams dashboard (opened from the dashboard buttons),
 //  - opens / closes them (one at a time), also with the Esc key or a click outside the window,
 //  - respects the owner's access control: nothing opens (and an open workspace closes) while this computer is blocked / not registered.
 (() => {
