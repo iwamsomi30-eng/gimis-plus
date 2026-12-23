@@ -27,12 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ondoa API keys (installer zitakuwa za umma)
-        shell: bash
-        working-directory: ${{ github.workspace }}
-        run: |
-          python -c "import re;p='extensions/gpsa-extension/config.js';s=open(p,encoding='utf-8').read();s=re.sub(r\"(ApiKey:\s*)'[^']*'\",r\"\1''\",s);open(p,'w',encoding='utf-8').write(s)"
-          ! grep -nE "ApiKey:\s*'[^']+'" extensions/gpsa-extension/config.js
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Accept Android licenses (SDK is already installed on the runner)
@@ -98,12 +92,6 @@ jobs:
         working-directory: windows
     steps:
       - uses: actions/checkout@v4
-      - name: Ondoa API keys (installer zitakuwa za umma)
-        shell: bash
-        working-directory: ${{ github.workspace }}
-        run: |
-          python -c "import re;p='extensions/gpsa-extension/config.js';s=open(p,encoding='utf-8').read();s=re.sub(r\"(ApiKey:\s*)'[^']*'\",r\"\1''\",s);open(p,'w',encoding='utf-8').write(s)"
-          ! grep -nE "ApiKey:\s*'[^']+'" extensions/gpsa-extension/config.js
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Install dependencies
