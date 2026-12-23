@@ -40,7 +40,7 @@ class Updater(private val activity: AppCompatActivity) {
             ui {
                 AlertDialog.Builder(activity)
                     .setTitle("Toleo jipya " + j.getString("name"))
-                    .setMessage("Sasisha Gimis Charms sasa? Data yako inabaki.")
+                    .setMessage("Sasisha Gimis Chams sasa? Data yako inabaki.")
                     .setPositiveButton("Sasisha") { _, _ -> download(url) }
                     .setNegativeButton("Baadaye", null)
                     .show()
@@ -65,7 +65,7 @@ class Updater(private val activity: AppCompatActivity) {
     private fun install(apk: File) {
         if (Build.VERSION.SDK_INT >= 26 && !activity.packageManager.canRequestPackageInstalls()) {
             waiting = apk
-            Toast.makeText(activity, "Ruhusu Gimis Charms kusakinisha, kisha rudi nyuma.", Toast.LENGTH_LONG).show()
+            Toast.makeText(activity, "Ruhusu Gimis Chams kusakinisha, kisha rudi nyuma.", Toast.LENGTH_LONG).show()
             activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + activity.packageName)))
             return
         }
