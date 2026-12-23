@@ -1,8 +1,8 @@
 {
   "name": "gimis-charms",
-  "productName": "Gimis Charms",
+  "productName": "Gimis Chams",
   "version": "1.3.0",
-  "description": "Gimis Charms - GIMIS pamoja na extension ya GPSA (Windows)",
+  "description": "Gimis Chams - GIMIS pamoja na extension ya GPSA (Windows)",
   "author": "GPSA",
   "main": "main.js",
   "scripts": {
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "tz.gpsa.browser.windows",
-    "productName": "Gimis Charms",
+    "productName": "Gimis Chams",
     "directories": {
       "output": "dist"
     },
@@ -29,7 +29,7 @@
         "to": "extension"
       }
     ],
-    "artifactName": "Gimis-Charms-Setup-${version}-${arch}.${ext}",
+    "artifactName": "Gimis-Chams-Setup-${version}-${arch}.${ext}",
     "win": {
       "target": [
         {
@@ -42,7 +42,7 @@
         }
       ],
       "icon": "build/icon.ico",
-      "executableName": "Gimis Charms"
+      "executableName": "Gimis Chams"
     },
     "nsis": {
       "oneClick": true,
@@ -50,13 +50,13 @@
       "allowElevation": false,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "shortcutName": "Gimis Charms",
+      "shortcutName": "Gimis Chams",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false,
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",
-      "uninstallDisplayName": "Gimis Charms",
+      "uninstallDisplayName": "Gimis Chams",
       "buildUniversalInstaller": false
     },
     "copyright": "GPSA",
