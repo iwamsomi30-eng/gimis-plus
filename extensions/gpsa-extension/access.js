@@ -28,8 +28,29 @@
     button{padding:9px 14px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-size:15px;cursor:pointer;margin:14px 8px 0 0}
     .g{background:#6b7280} #er{color:#b91c1c;margin-top:8px}
     #bd{position:fixed;right:16px;bottom:16px;margin:0}
-  </style><div id="m" hidden><div class="c" id="c"></div></div><button id="bd" hidden>Sign in - Gimis Charms</button>`;
+  </style><div id="m" hidden><div class="c" id="c"></div></div><button id="bd" hidden>Sign in - Gimis Chams</button>`;
   const $ = (id) => R.getElementById(id);
+
+  // Loading animation on the way in. It sits on top while the dashboard is drawn behind it.
+  async function splash() {
+    if (await get('gpsaView') === 'gimis') return;
+    const h = document.createElement('div');
+    h.id = 'gpsa-splash';
+    h.style.cssText = 'position:fixed;inset:0;z-index:2147483647';
+    const r = h.attachShadow({ mode: 'open' });
+    r.innerHTML = `<style>
+      #w{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#e6f6ee;color:#14532d;font-family:Arial,sans-serif;transition:opacity .35s}
+      .s{width:72px;height:72px;border-radius:50%;border:8px solid #bbe5cf;border-top-color:#16a34a;animation:s .9s linear infinite}
+      b{font-size:26px} #m{font-size:16px;min-height:20px}
+      .p{width:240px;height:8px;border-radius:4px;background:#bbe5cf;overflow:hidden} .p i{display:block;height:100%;background:#16a34a;animation:p 1.8s ease-out forwards}
+      @keyframes s{to{transform:rotate(360deg)}} @keyframes p{from{width:0}to{width:100%}}
+    </style><div id="w" role="status"><div class="s"></div><b>Gimis Chams</b><div class="p"><i></i></div><div id="m">Signing you in…</div></div>`;
+    document.documentElement.appendChild(h);
+    setTimeout(() => { r.getElementById('m').textContent = 'Loading your tokens…'; }, 700);
+    setTimeout(() => { r.getElementById('m').textContent = 'Almost ready…'; }, 1300);
+    setTimeout(() => { r.getElementById('w').style.opacity = '0'; }, 1800);
+    setTimeout(() => h.remove(), 2200);
+  }
 
   async function form(mode) {
     const users = (await get(USERS)) || {};
@@ -43,7 +64,9 @@
       const email = $('e').value.trim().toLowerCase(), pw = $('p').value, fail = (t) => { $('er').textContent = t; };
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Enter a valid email address.');
       if (pw.length < 6) return fail('The password needs at least 6 characters.');
+      $('er').style.color = '#14532d'; fail('Please wait…');
       const all = (await get(USERS)) || {};
+      $('er').style.color = ''; fail('');
       if (up) {
         if (all[email]) return fail('This email already has an account. Sign in.');
         const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
@@ -67,7 +90,7 @@
   async function refresh() {
     const s = await get(SESSION), ok = !!(s && s.until > Date.now()), was = A.locked;
     A.locked = !ok; lockCss.disabled = ok; readyRes();
-    if (ok) { $('m').hidden = true; $('bd').hidden = true; if (was) window.dispatchEvent(new Event('gpsa-access-active')); }
+    if (ok) { $('m').hidden = true; $('bd').hidden = true; if (was) splash(); if (was) window.dispatchEvent(new Event('gpsa-access-active')); }
     else await form();
   }
   chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch[SESSION]) refresh(); });
