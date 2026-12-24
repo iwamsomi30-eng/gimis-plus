@@ -1,0 +1,9 @@
+body{align-items:flex-start} main{max-width:900px}
+#cover{text-align:center;font-family:Georgia,serif;color:#10205c} #cover h1{color:#10205c;font-size:24px} #cover img{display:block;margin:12px auto;width:150px}
+.serial{text-align:right;margin:0} .serial b{color:#a30d1d;font-size:20px} .note{text-align:left}
+#day h2,#cust h2{font-size:18px} #day h2{text-align:center;color:#10205c}
+.scroll{overflow:auto;max-height:60vh;margin-top:10px} table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #10205c;padding:6px;text-align:left} thead th{position:sticky;top:0;background:#dbe4ff}
+td button{margin:0 4px 0 0;padding:5px 10px}
+canvas{display:block;width:100%;aspect-ratio:3/1;touch-action:none;background:#fff;border:2px dashed #10205c;border-radius:8px} .sig{width:90px;mix-blend-mode:multiply} #drafts li{margin:8px 0}
+textarea{width:100%;font:inherit;padding:8px;border:1px solid #6b7280;border-radius:8px} dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px} dt{font-weight:700} dd{margin:0} #sent li,#waiting li,#others li{margin:8px 0} fieldset{border:1px solid #10205c;border-radius:8px}
