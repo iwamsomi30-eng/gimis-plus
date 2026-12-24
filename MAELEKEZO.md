@@ -38,3 +38,8 @@ Token "iliyofutwa" inafichwa tu; historia inabaki na haiwezi kufutwa ndani ya ap
 - Kila kitu kinahifadhiwa kwanza kwenye kifaa, kisha kinatumwa kwenye server. Bila intaneti kinasubiri; kinatumwa ukurasa ukiwa wazi na intaneti imerudi.
 - **My Drafts** (ndani ya Open book) zinaonyesha kazi za kifaa hiki. Usifute data ya app kabla hazijatumwa.
 Hakuna SQL mpya.
+
+## Hatua 11 na 12 (v4.9.0)
+- Record Management > **Approved Daily Reports**: chuja, fungua ripoti, **Download PDF**.
+- Record Management > **Global Search**: andika chochote (PE, dereva, simu, gari, token, serial); **Download Excel** inatoa matokeo yaliyochujwa.
+Hakuna SQL mpya.
