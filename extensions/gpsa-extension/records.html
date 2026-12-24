@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Record Management - Gimis Chams</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="records.css"></head>
+<body><main>
+<h1>Record Management</h1>
+<p id="msg" role="status">Loading…</p>
+<p id="creds" class="box" hidden></p>
+<div id="who" hidden>
+  <form id="newForm" class="box"><h2>New here</h2><label for="name">Your full name</label><input id="name" required minlength="3" maxlength="80"><button>Get username and PIN</button></form>
+  <form id="pinForm" class="box"><h2>I have a PIN</h2><label for="user">Username</label><input id="user" required autocapitalize="none"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" required><button>Continue</button></form>
+  <form id="adminRole" class="box" hidden><label for="role">Admin: work as</label><select id="role"></select><button>Continue</button></form>
+  <p><a href="staff.html">Admin</a></p>
+</div>
+<section id="portal" class="box" hidden>
+  <h2 id="title"></h2><p id="info"></p>
+  <ul id="tasks"></ul>
+  <p id="db"></p>
+  <p><a href="debts.html">Debt Management →</a></p>
+  <p><a href="messages.html">Message Center →</a></p>
+  <p><a href="failures.html">Failed Tokens →</a></p>
+  <p><a href="staff.html">Admin →</a></p>
+  <p><a href="search.html">Global Search</a> · <a href="search.html#archive">Approved Daily Reports</a></p>
+  <button type="button" id="change">Log out / change user</button>
+</section>
+<nav><a href="home.html"><b>Back to home</b></a></nav>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="records.js"></script>
+</body></html>
