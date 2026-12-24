@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Record - Gimis Chams</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="records.css"><link rel="stylesheet" href="daily.css"></head>
+<body><main>
+<p id="msg" role="status">Loading…</p>
+<section id="cover" class="box" hidden>
+  <p class="serial">Serial No. <b id="range">—</b></p>
+  <h2>GOVERNMENT PROCUREMENT SERVICES AGENCY</h2>
+  <img src="crest.png" alt="Coat of arms of Tanzania">
+  <h1>DAILY FUEL RECEIPTS AND ISSUES SUMMARY</h1>
+  <p>FROM SERIAL No. <b id="from">……</b> TO <b id="to">……</b></p>
+  <div class="note"><u><b>INSTRUCTION:</b></u><ol><li>Original – Book copy</li><li>1st Copy – Internal Auditor</li><li>2nd Copy – Regional Manager</li></ol></div>
+  <button type="button" id="open">Open book</button>
+</section>
+<div id="book" hidden>
+  <section class="box"><h2>My Drafts (this device)</h2><ul id="drafts"></ul></section>
+  <section class="box"><h2>Sent reports</h2><ul id="sent"></ul></section>
+  <p id="note" class="box" hidden></p>
+  <form id="day" class="box">
+    <p class="serial">Serial No. <b id="serial">new</b></p>
+    <h2>GOVERNMENT PROCUREMENT SERVICES AGENCY<br>DAILY FUEL RECEIPTS AND ISSUE SUMMARY</h2>
+    <label>Date<input type="date" name="report_date" required></label>
+    <label>Region<input name="region" required maxlength="60"></label>
+    <label>Pump No.<input name="pump_no" required maxlength="20"></label>
+    <label>Opening Meter Reading<input name="opening_meter" type="number" step="any" min="0"></label>
+    <label>Closing Meter Reading<input name="closing_meter" type="number" step="any" min="0"></label>
+    <label>Tank No.<input name="tank_no" maxlength="20"></label>
+    <label>Opening Balance<input name="opening_balance" type="number" step="any" min="0"></label>
+    <label>Closing Balance<input name="closing_balance" type="number" step="any" min="0"></label>
+    <label>GIMIS Balance<input name="gimis_balance" type="number" step="any" min="0"></label>
+    <label>Receipts<input name="receipts" type="number" step="any" min="0"></label>
+    <button>Save day details</button>
+  </form>
+  <form id="cust" class="box" hidden>
+    <h2 id="custTitle">New customer</h2>
+    <label>PE (Procuring Entity)<input name="pe" required maxlength="120"></label>
+    <label>MV No.<input name="mv_no" required maxlength="20"></label>
+    <label>Token<input name="token" required maxlength="40" inputmode="numeric"></label>
+    <label>Quantity (litres)<input name="qty" type="number" step="any" min="0.01" required></label>
+    <label>Driver's Name<input name="driver_name" required maxlength="80"></label>
+    <label>Driver's Phone Number<input name="driver_phone" type="tel" required pattern="[0-9+ ]{9,16}"></label>
+    <label for="pad">Signature (sign with your finger)</label>
+    <canvas id="pad" width="600" height="200"></canvas>
+    <button type="button" id="wipe">Clear signature</button>
+    <p></p>
+    <button id="save">Save</button> <button type="button" id="cancel" hidden>Cancel edit</button>
+  </form>
+  <section id="list" class="box" hidden>
+    <label>Search<input id="find" type="search" placeholder="PE, vehicle, token or driver"></label>
+    <div class="scroll"><table>
+      <thead><tr><th>S/N</th><th>PE</th><th>MV No.</th><th>Token</th><th>QTY</th><th>Driver</th><th>Phone</th><th>Signature</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><th colspan="4">TOTAL</th><th id="total">0</th><th colspan="4" id="count"></th></tr></tfoot>
+    </table></div>
+  </section>
+  <form id="submit" class="box" hidden>
+    <h2>Prepared by</h2>
+    <label>Name of Officer<input name="name" required maxlength="80"></label>
+    <label for="prepPad">Signature</label><canvas id="prepPad" width="600" height="200"></canvas>
+    <button type="button" id="prepWipe">Clear signature</button>
+    <label>Date<input name="date" type="date" required></label>
+    <label>Remarks<textarea name="remarks" rows="2" maxlength="500"></textarea></label>
+    <button id="send">SUBMIT DAILY REPORT</button>
+  </form>
+</div>
+<nav><a href="records.html"><b>Back</b></a></nav>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="pad.js"></script><script src="daily.js"></script>
+<script src="gimis-button.js"></script>
+</body></html>

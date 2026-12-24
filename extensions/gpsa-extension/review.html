@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review - Gimis Chams</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="records.css"><link rel="stylesheet" href="daily.css"></head>
+<body><main>
+<p id="msg" role="status">Loading…</p>
+<section id="queue" class="box" hidden><h2 id="title"></h2><ul id="waiting"></ul><h2>Other reports</h2><ul id="others"></ul><button type="button" id="reload">Refresh</button></section>
+<article id="view" class="box" hidden>
+  <p class="serial">Serial No. <b id="serial"></b></p>
+  <h2>GOVERNMENT PROCUREMENT SERVICES AGENCY<br>DAILY FUEL RECEIPTS AND ISSUE SUMMARY</h2>
+  <p id="note"></p>
+  <dl id="head"></dl>
+  <div class="scroll"><table>
+    <thead><tr><th>S/N</th><th>PE</th><th>MV No.</th><th>Token</th><th>QTY</th><th>Driver</th><th>Phone</th><th>Signature</th></tr></thead>
+    <tbody id="rows"></tbody><tfoot><tr><th colspan="4">TOTAL</th><th id="total"></th><th colspan="3"></th></tr></tfoot>
+  </table></div>
+  <h3>Prepared by</h3><p id="prepared"></p><img id="preparedSign" class="sig" alt="Signature of the officer who prepared">
+  <h3>Checked by</h3><p id="checked"></p><img id="checkedSign" class="sig" alt="Signature of the officer who checked">
+  <form id="act" hidden>
+    <fieldset id="check"><legend>Checked by (optional)</legend>
+      <label>Name of Officer<input name="name" maxlength="80"></label>
+      <label for="pad">Signature</label><canvas id="pad" width="600" height="200"></canvas>
+      <button type="button" id="wipe">Clear signature</button>
+      <label>Date<input name="date" type="date"></label>
+      <label>Remarks<textarea name="remarks" rows="2" maxlength="500"></textarea></label>
+    </fieldset>
+    <label>Reason for returning<textarea name="note" rows="2" maxlength="500"></textarea></label>
+    <button type="button" id="approve"></button> <button type="button" id="back"></button>
+  </form>
+  <h3>History</h3><ul id="history"></ul>
+  <button type="button" id="close">Close report</button>
+</article>
+<nav><a href="records.html"><b>Back</b></a></nav>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="pad.js"></script><script src="review.js"></script>
+<script src="gimis-button.js"></script>
+</body></html>

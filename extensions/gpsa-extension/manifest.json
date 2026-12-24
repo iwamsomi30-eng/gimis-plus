@@ -1,0 +1,71 @@
+{
+ "manifest_version": 3,
+ "name": "GPSA GIMIS Token Helper",
+ "version": "5.1.0",
+ "description": "GIMIS token helper: tokens zinashirikiwa na watumiaji wa depot moja.",
+ "web_accessible_resources": [
+  {
+   "resources": [
+    "logo-icon.png",
+    "logo-bin.png",
+    "home.html"
+   ],
+   "matches": [
+    "https://gimis.gpsa.go.tz/*"
+   ]
+  }
+ ],
+ "permissions": [
+  "storage",
+  "unlimitedStorage"
+ ],
+ "host_permissions": [
+  "https://gimis.gpsa.go.tz/*",
+  "https://*.supabase.co/*"
+ ],
+ "content_scripts": [
+  {
+   "matches": [
+    "https://gimis.gpsa.go.tz/*"
+   ],
+   "js": [
+    "injected.js"
+   ],
+   "run_at": "document_start",
+   "world": "MAIN"
+  },
+  {
+   "matches": [
+    "https://gimis.gpsa.go.tz/*"
+   ],
+   "js": [
+    "config.js",
+    "cloud.js",
+    "team.js",
+    "access.js",
+    "content.js",
+    "xlsx-lite.js",
+    "xlsx-export.js",
+    "ws-vehicle.js",
+    "ws-fuel.js",
+    "ws-bincard.js",
+    "workspaces.js",
+    "contacts.js",
+    "gimis-nav.js"
+   ],
+   "run_at": "document_idle",
+   "css": [
+    "ws-vehicle.css",
+    "ws-fuel.css",
+    "ws-bincard.css",
+    "workspaces.css"
+   ]
+  }
+ ],
+ "icons": {
+  "16": "icon16.png",
+  "32": "icon32.png",
+  "48": "icon48.png",
+  "128": "icon128.png"
+ }
+}

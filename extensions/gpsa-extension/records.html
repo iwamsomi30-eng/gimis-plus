@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Record Management - Gimis Chams</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="records.css"><link rel="stylesheet" href="shell.css"></head>
+<body><main>
+<h1>Record Management</h1>
+<p id="msg" role="status">Loading…</p>
+<p id="creds" class="box" hidden></p>
+<div id="who" hidden>
+  <form id="newForm" class="box"><h2>New here</h2><label for="name">Your full name</label><input id="name" required minlength="3" maxlength="80"><button>Register</button></form>
+  <form id="pinForm" class="box"><h2>I have a password</h2><label for="user">Username</label><input id="user" required autocapitalize="words"><label for="pin">Password</label><input id="pin" type="password" required><button>Continue</button></form>
+  <form id="adminRole" class="box" hidden><label for="role">Admin: work as</label><select id="role"></select><button>Continue</button></form>
+  <p><a href="staff.html">Admin</a></p>
+</div>
+<section id="portal" hidden>
+<div class="mods">
+<a href="daily.html"><i>⛽</i><div><b>Daily Fuel Records</b><span>Record daily fuel transactions</span></div></a>
+<a href="daily.html"><i>📝</i><div><b>Continue Drafts</b><span>Resume unfinished reports</span></div></a>
+<a href="debts.html"><i>🪙</i><div><b>Debt Management</b><span>Track and recover debts</span></div></a>
+<a href="search.html#archive"><i>🛡️</i><div><b>Approved Reports</b><span>View approved daily reports</span></div></a>
+<a href="failures.html"><i>⚠️</i><div><b>Failed Token Management</b><span>Manage failed tokens</span></div></a>
+<a href="messages.html"><i>✉️</i><div><b>Message Center</b><span>View and send messages</span></div></a>
+<a href="search.html"><i>🔍</i><div><b>Global Search</b><span>Search across all records</span></div></a>
+<a href="staff.html"><i>⚙️</i><div><b>Administration</b><span>Manage users, roles and settings</span></div></a>
+</div>
+<div class="box"><h2>Quick Overview</h2><div id="quick"></div></div>
+<div class="box">
+  <h2 id="title"></h2><p id="info"></p>
+  <ul id="tasks"></ul>
+  <p id="db"></p>
+  <button type="button" id="change">Log out / change user</button>
+</div>
+</section>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="records.js"></script>
+<script src="shell.js"></script>
+<script src="gimis-button.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Message Center - Gimis Chams</title><link rel="stylesheet" href="app.css">
+<style>body{display:block}main{max-width:900px;margin:auto}textarea{width:100%;font:inherit;padding:10px;border:1px solid #6b7280;border-radius:8px}pre{white-space:pre-wrap;font:inherit;background:#f0fdf4;padding:10px}button{margin-right:6px}.wide{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #9ca3af;padding:6px;text-align:left}</style><link rel="stylesheet" href="shell.css"></head>
+<body><main>
+<h1>Message Center</h1><p id="msg" role="status">Loading…</p>
+<section class="box"><h2>Find an institution</h2><input id="q" placeholder="Name or short name, e.g. TRA" aria-label="Institution"><div id="found"></div><div id="inst"></div></section>
+<section class="box"><h2>Debt reminders</h2><label for="subject">Subject</label><input id="subject"><label for="template">Message</label><textarea id="template" rows="9"></textarea><p><small id="tags"></small></p><label>First reminder, days after due date <input id="first" type="number" min="1"></label><label>Repeat every (days) <input id="every" type="number" min="1"></label><label>Most reminders per debt <input id="max" type="number" min="1"></label><label><input id="dueOnly" type="checkbox" style="width:auto"> Show only debts due for a reminder</label><input id="who" placeholder="Filter by institution" aria-label="Filter by institution"><div id="debtors"></div></section>
+<section class="box"><h2>Message history</h2><div class="wide"><table id="log"></table></div></section>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="messages.js"></script>
+<script src="shell.js"></script>
+<script src="gimis-button.js"></script>
+</body></html>

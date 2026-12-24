@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Failed Tokens - Gimis Chams</title><link rel="stylesheet" href="app.css">
+<style>body{display:block}main{max-width:900px;margin:auto}textarea{width:100%;font:inherit;padding:10px;min-height:180px}button{margin-right:6px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}summary{padding:8px 0;font-weight:700}</style><link rel="stylesheet" href="shell.css"></head>
+<body><main>
+<h1>Failed Tokens</h1><p id="msg" role="status">Loading…</p>
+<section class="box"><div id="cards"></div></section>
+<details class="box"><summary>Message template</summary><select id="tpl" aria-label="Template"></select><label for="subject">Subject</label><input id="subject"><label for="body">Message</label><textarea id="body"></textarea><p><small>Fields: {institution} {token} {vehicle} {date} {reason}</small></p><input id="tname" placeholder="Template name" aria-label="Template name"><button type="button" id="saveTpl">Save template</button></details>
+<section class="box"><input id="q" placeholder="Institution, region, token, vehicle, email, date" aria-label="Search"><select id="st" aria-label="Status"></select><button type="button" id="xls">Download Excel</button><datalist id="insts"></datalist><div id="list"></div></section>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="export.js"></script><script src="failures.js"></script>
+<script src="shell.js"></script>
+<script src="gimis-button.js"></script>
+</body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Debts - Gimis Chams</title><link rel="stylesheet" href="app.css">
+<style>body{display:block}main{max-width:960px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.grid div b{display:block;font-size:20px}.wide{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #9ca3af;padding:6px;text-align:left}td button{margin:2px;padding:5px 8px}</style><link rel="stylesheet" href="shell.css"></head>
+<body><main>
+<h1>Debt Management</h1><p id="msg" role="status">Loading…</p>
+<section class="box"><h2>Dashboard</h2><p><small>Money figures count approved debts only.</small></p><div id="cards" class="grid"></div></section>
+<form id="form" class="box" hidden><h2 id="formTitle">Register a debt</h2><div id="fields" class="grid"></div><p id="calc"></p><button>Save</button> <button type="button" id="clear">Clear</button></form>
+<section class="box"><h2>Debts</h2><div class="grid"><input id="q" placeholder="Debt ID, institution, driver, vehicle, token" aria-label="Search"><input id="from" type="date" aria-label="From date"><input id="to" type="date" aria-label="To date"><select id="st" aria-label="Status"></select></div><div class="wide"><table id="list"></table></div><button type="button" id="xls">Download Excel</button></section>
+<section class="box"><h2>Summary by</h2><select id="group" aria-label="Group by"><option value="pe">Institution</option><option value="region">Region</option><option value="driver_name">Driver</option><option value="month">Month</option></select><div class="wide"><table id="sum"></table></div></section>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="export.js"></script><script src="debts.js"></script>
+<script src="shell.js"></script>
+<script src="gimis-button.js"></script>
+</body></html>

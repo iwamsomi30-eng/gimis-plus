@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Records - Gimis Chams</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="records.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="shell.css"></head>
+<body><main>
+<h1 id="title"></h1>
+<p id="msg" role="status">Loading…</p>
+<form id="filters" class="box" hidden>
+  <label id="qBox">Search<input name="q" type="search" placeholder="PE, driver, phone, vehicle, token, serial or record ID"></label>
+  <label>Date from<input name="from" type="date"></label><label>Date to<input name="to" type="date"></label>
+  <label>Region<input name="region"></label><label>Pump No.<input name="pump"></label>
+  <label>Institution (PE)<input name="pe"></label><label>Vehicle (MV No.)<input name="mv"></label>
+  <label id="statusBox">Status<select name="status"><option value="">All</option></select></label>
+  <button>Search</button> <button type="button" id="excel">Download Excel</button> <button type="reset">Clear</button>
+</form>
+<section id="results" class="box" hidden>
+  <p id="summary"></p>
+  <div class="scroll"><table><thead id="th"></thead><tbody id="rows"></tbody></table></div>
+  <button type="button" id="prev">Previous</button> <button type="button" id="next">Next</button>
+</section>
+<article id="view" class="box" hidden></article>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="xlsx-export.js"></script><script src="export.js"></script><script src="search.js"></script>
+<script src="shell.js"></script>
+<script src="gimis-button.js"></script>
+</body></html>

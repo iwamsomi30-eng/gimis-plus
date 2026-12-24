@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Staff and Backup - Gimis Chams</title><link rel="stylesheet" href="app.css"><style>body{display:block}main{margin:auto}</style></head>
+<body><main><h1>Admin</h1><p id="msg" role="status"></p>
+<form id="login" class="box"><h2>Admin sign in</h2><label for="email">Email</label><input id="email" type="email" required><label for="pw">Password</label><input id="pw" type="password" required><button>Sign in</button></form>
+<div id="panel" hidden><button type="button" id="out">Admin sign out</button>
+<section class="box"><h2>Backup</h2><p>Saves this depot's server records to a file. Keep it somewhere safe: it contains personal data.</p><button type="button" id="backup">Download backup</button></section>
+<section class="box"><h2>Staff roles</h2><div id="staff"></div></section></div>
+<nav><a href="records.html"><b>Back to Record Management</b></a></nav></main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="roles.js"></script><script src="staff.js"></script><script src="gimis-button.js"></script>
+</body></html>
