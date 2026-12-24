@@ -32,3 +32,9 @@ Token "iliyofutwa" inafichwa tu; historia inabaki na haiwezi kufutwa ndani ya ap
 - Tokens za zamani zilizo kwenye kifaa: admin wa depot akiingia anaulizwa kama aziongeze kwenye depot.
   Fanya **Backup** kwenye kila kifaa kabla ya kusasisha. Ongeza kwenye depot sahihi tu.
 - Akaunti za zamani (za kwenye kifaa) hazitumiki tena; kila mtu anajisajili upya.
+
+## Hatua 7 na 8 (v4.7.0)
+- Kila mteja anasaini kwa kidole kabla ya **Save**.
+- Kila kitu kinahifadhiwa kwanza kwenye kifaa, kisha kinatumwa kwenye server. Bila intaneti kinasubiri; kinatumwa ukurasa ukiwa wazi na intaneti imerudi.
+- **My Drafts** (ndani ya Open book) zinaonyesha kazi za kifaa hiki. Usifute data ya app kabla hazijatumwa.
+Hakuna SQL mpya.
