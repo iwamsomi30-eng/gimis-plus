@@ -1,0 +1,7 @@
+[hidden]{display:none!important}
+.box{background:#fff;border:2px solid #14532d;border-radius:12px;padding:20px;margin-bottom:16px;text-align:left}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid #6b7280;border-radius:8px}
+button{font:inherit;margin-top:14px;padding:10px 18px;border:0;border-radius:8px;background:#14532d;color:#fff;cursor:pointer}
+h2{margin:0;color:#14532d} #portal p{margin:8px 0} li{margin:6px 0} li small{color:#4b5563}
+#portal a{display:inline;padding:0;border:0;font-weight:700;color:#14532d;text-decoration:underline}
