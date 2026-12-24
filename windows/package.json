@@ -1,7 +1,7 @@
 {
   "name": "gimis-charms",
   "productName": "Gimis Chams",
-  "version": "1.3.0",
+  "version": "5.1.0",
   "description": "Gimis Chams - GIMIS pamoja na extension ya GPSA (Windows)",
   "author": "GPSA",
   "main": "main.js",
